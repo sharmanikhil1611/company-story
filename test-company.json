@@ -1,0 +1,16 @@
+{
+ "note": "Test data. This company and every figure are made up.",
+ "company": "Narmada Agro Foods and Cold Storage Solutions Private Limited",
+ "filings": [
+  {"id":"T1","form":"Incorporation","filed":"2019-05-02","directors":["Ravi Nair","Sana Ali"],"capital_inr":500000},
+  {"id":"T2","form":"Accounts","filed":"15/10/2020","financial_year":"2019-20","unit":"rupees","revenue":7500000,"profit":-900000},
+  {"id":"T3","form":"Accounts","filed":"2021-10-20","financial_year":"2020-21","unit":"crores","revenue":1.6,"profit":0.05},
+  {"id":"T4","form":"Accounts","filed":"2023-10-18","financial_year":"2022-23","unit":"lakhs","revenue":340,"profit":-41},
+  {"id":"T5","form":"Accounts","filed":"2024-10-11","financial_year":"2023-24","unit":"lakhs","revenue":3.9,"profit":0.2},
+  {"id":"T6","form":"Accounts","filed":"2025-10-09","financial_year":"2024-25","unit":"crores","revenue":4.4,"profit":0.31},
+  {"id":"T6","form":"Accounts","filed":"2025-10-09","financial_year":"2024-25","unit":"crores","revenue":4.4,"profit":0.31},
+  {"id":"T7","form":"Accounts","filed":"2025-10-12","financial_year":"2025-26","unit":"lakhs","profit":12},
+  {"id":"T8","form":"Loan repaid","filed":"2022-03-01","lender":"Test Bank","amount_inr":2500000},
+  {"id":"T9","form":"Director left","filed":"2023-01-15","name":"Sana Ali"}
+ ]
+}

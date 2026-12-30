@@ -1,0 +1,111 @@
+{
+ "note": "Test data. This company and every figure are made up.",
+ "company": "Kaveri Textiles Private Limited",
+ "filings": [
+  {
+   "id": "C1",
+   "form": "Incorporation",
+   "filed": "2020-04-10",
+   "financial_year": null,
+   "directors": [
+    "Neha Verma",
+    "Imran Sheikh"
+   ],
+   "capital_inr": 1000000
+  },
+  {
+   "id": "C2",
+   "form": "Accounts",
+   "filed": "2021-10-20",
+   "financial_year": "2020-21",
+   "unit": "lakhs",
+   "revenue": 120,
+   "profit": 6
+  },
+  {
+   "id": "C3",
+   "form": "Annual return",
+   "filed": "2021-11-20",
+   "financial_year": "2020-21",
+   "shareholders": 2
+  },
+  {
+   "id": "C4",
+   "form": "Loan registered",
+   "filed": "2022-01-15",
+   "lender": "Test Bank",
+   "amount_inr": 3000000
+  },
+  {
+   "id": "C5",
+   "form": "Accounts",
+   "filed": "2022-10-20",
+   "financial_year": "2021-22",
+   "unit": "lakhs",
+   "revenue": 185,
+   "profit": 14
+  },
+  {
+   "id": "C6",
+   "form": "Annual return",
+   "filed": "2022-11-20",
+   "financial_year": "2021-22",
+   "shareholders": 2
+  },
+  {
+   "id": "C7",
+   "form": "Accounts",
+   "filed": "2023-10-20",
+   "financial_year": "2022-23",
+   "unit": "lakhs",
+   "revenue": 260,
+   "profit": 23
+  },
+  {
+   "id": "C8",
+   "form": "Annual return",
+   "filed": "2023-11-20",
+   "financial_year": "2022-23",
+   "shareholders": 2
+  },
+  {
+   "id": "C9",
+   "form": "Loan repaid",
+   "filed": "2024-03-20",
+   "lender": "Test Bank",
+   "amount_inr": 3000000
+  },
+  {
+   "id": "C10",
+   "form": "Accounts",
+   "filed": "2024-10-20",
+   "financial_year": "2023-24",
+   "unit": "lakhs",
+   "revenue": 340,
+   "profit": 31
+  },
+  {
+   "id": "C11",
+   "form": "Annual return",
+   "filed": "2024-11-20",
+   "financial_year": "2023-24",
+   "shareholders": 2
+  },
+  {
+   "id": "C12",
+   "form": "Accounts",
+   "filed": "2025-10-20",
+   "financial_year": "2024-25",
+   "unit": "lakhs",
+   "revenue": 455,
+   "profit": 44
+  },
+  {
+   "id": "C13",
+   "form": "Annual return",
+   "filed": "2025-11-20",
+   "financial_year": "2024-25",
+   "shareholders": 2
+  }
+ ]
+}

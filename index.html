@@ -1,0 +1,211 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Company story from filings</title>
+<style>
+:root{--bg:#f3f5fb;--navy:#0f1f3d;--ink:#14213d;--soft:#5b6b82;--line:#e6eaf2;--green:#0f6b57;--mint:#e3f5ec;--bad:#b3372f;--warn:#fff1cc}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 Inter,system-ui,sans-serif;overflow-wrap:anywhere}
+nav{position:fixed;inset:0 auto 0 0;width:200px;padding:24px 10px;background:linear-gradient(170deg,var(--navy) 80%,#1d5c55)}
+nav b{display:block;color:#fff;font-size:1.25rem;padding:0 14px 24px;line-height:1.2}
+nav a{display:flex;gap:12px;align-items:center;color:#dbe4f3;padding:11px 14px;margin:4px 0;border-radius:24px;text-decoration:none;transition:.2s}
+nav a:hover{background:#ffffff1a}nav a.on{background:var(--green);color:#fff}
+.i{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none}
+main{max-width:1280px;margin-left:200px;padding:28px}
+h1{font-size:clamp(1.6rem,4vw,2.5rem);line-height:1.15;color:var(--navy);margin:0}
+h1+div{width:40px;height:4px;background:var(--green);margin:10px 0 20px}
+h2{flex-wrap:wrap;font-size:1.1rem;margin:0 0 12px;display:flex;justify-content:space-between;gap:8px}h2 a{font-size:.9rem;color:var(--green)}
+.card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:20px;margin-bottom:16px;box-shadow:0 2px 10px #0f1f3d0d;min-width:0;scroll-margin-top:12px}
+.hero{display:flex;align-items:center;gap:24px;flex-wrap:wrap;background:linear-gradient(100deg,#fff 65%,#f1e6d6)}
+.mono{width:110px;height:110px;border-radius:14px;background:#faf5ec;display:grid;place-items:center;color:#b9812f}.mono .i{width:60px;height:60px;stroke-width:1.5}
+.hero>div:nth-child(2){flex:1;min-width:200px}.hero strong{display:block;font-size:1.4rem}
+.boxes{width:200px;max-width:100%}
+.kpis{display:grid;grid-template-columns:1fr 1fr 2.2fr;gap:0 16px}.grid{display:grid;grid-template-columns:1.7fr 1fr;gap:0 16px}
+.kpi{transition:.2s}.kpi:hover{transform:translateY(-3px);box-shadow:0 10px 24px #0f1f3d1f}
+.dot{width:56px;height:56px;border-radius:50%;background:var(--mint);color:var(--green);display:grid;place-items:center;margin-bottom:18px;flex:none}
+.big{font-size:2.1rem;font-weight:800;color:var(--navy);line-height:1.3}
+.soft{color:var(--soft);font-size:.9rem}
+.scroll{overflow-x:auto}table{width:100%;border-collapse:collapse;white-space:nowrap}th{font-weight:500;color:var(--soft)}th,td{text-align:left;padding:9px 12px 9px 0;border-bottom:1px solid var(--line)}
+.pill,.tag{display:inline-block;background:var(--mint);color:var(--green);border-radius:12px;padding:1px 10px;font-size:.82rem}.tag{background:var(--warn);color:#6b4b00}
+.person{display:flex;gap:16px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line)}.person .dot{margin:0;background:#dfe9fb;color:#2d5a9e}
+.row{display:grid;grid-template-columns:76px 1fr;gap:12px;padding:10px 0;border-bottom:1px solid var(--line)}
+.bar{height:8px;border-radius:4px;background:var(--green);min-width:2px;margin:2px 0 6px}.bar.p{background:#6cae4f}.bar.l{background:var(--bad)}
+svg.chart{width:100%;height:auto;font-size:12px;fill:var(--soft)}.hit{fill:transparent;cursor:pointer}
+#tip{min-height:1.5em;font-weight:600}
+details{margin-bottom:8px}summary{cursor:pointer}
+textarea{width:100%;height:100px}button,input{font:inherit;margin:6px 8px 0 0;max-width:100%}
+textarea{border:1px solid var(--line);border-radius:10px;padding:10px}
+button,::file-selector-button{font:inherit;background:var(--green);color:#fff;border:0;border-radius:20px;padding:8px 18px;cursor:pointer}
+#error{color:var(--bad);font-weight:600}
+@media(max-width:1100px){.kpis{grid-template-columns:1fr 1fr}.kpis>:last-child{grid-column:1/-1}.grid{grid-template-columns:1fr}}
+@media(max-width:760px){table{font-size:.8rem}th,td{padding-right:6px}nav{position:static;width:auto;display:flex;flex-wrap:wrap;padding:10px}nav b{width:100%;padding:4px 10px}nav a{padding:6px 10px;margin:0}main{margin:0;padding:14px}.boxes{display:none}.big{font-size:1.45rem}.kpi{padding:14px}}
+</style>
+</head>
+<body>
+<nav aria-label="Sections"><b>Company<br>Story</b><a href="#overview" data-i="home">Overview</a><a href="#money" data-i="chart">Financials</a><a href="#timeline" data-i="file">Filings</a><a href="#directors" data-i="user">Directors</a><a href="#issues" data-i="alert">Data problems</a></nav>
+<main>
+<div id="error" role="alert"></div>
+<div id="story"></div>
+<details class="card"><summary><b>Try another company</b></summary>
+<p class="soft">Choose a JSON file or paste its contents. It stays in your browser.</p>
+<input type="file" id="file" accept=".json" aria-label="Choose a JSON file">
+<textarea id="text" aria-label="Filings JSON" placeholder='{"company": "...", "filings": [...]}'></textarea>
+<button id="show">Show story</button><button id="reset">Show sample company</button></details>
+</main>
+<script src="clean.js"></script>
+<script src="sample.js"></script>
+<script>
+const $ = id => document.getElementById(id);
+const esc = s => String(s ?? "not given").replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const money = c => Math.abs(c) >= 1 ? `₹${c.toFixed(2)} crore` : `₹${+(Math.abs(c)*100).toFixed(1)} lakh`;
+const result = c => (c < 0 ? "Loss " : "Profit ") + money(Math.abs(c));
+const fyOf = d => { const y = +d?.slice(0,4), m = +d?.slice(5,7); if (!y || !m) return "Date unknown"; const s = m >= 4 ? y : y-1; return `${s}-${String(s+1).slice(2)}`; };
+const inr = n => typeof n === "number" ? money(n/1e7) : "amount not given";
+
+function describe(f) {
+  switch (f.form) {
+    case "Incorporation": return `Company incorporated. Directors: ${[].concat(f.directors ?? "not given").join(", ")}. Capital ${inr(f.capital_inr)}.`;
+    case "Annual return": return `Annual return: ${f.shareholders ?? "unknown number of"} shareholders.`;
+    case "Share allotment": return `${f.shares?.toLocaleString("en-IN") ?? "Some"} new shares issued, raising ${inr(f.raised_inr)}.`;
+    case "Loan registered": return `Loan of ${inr(f.amount_inr)} registered (${f.lender ?? "lender not given"}).`;
+    case "Loan repaid": return `Loan of ${inr(f.amount_inr)} shown as repaid (${f.lender ?? "lender not given"}).`;
+    case "Director joined": return `${f.name ?? "A director"} joined as director.`;
+    case "Director left": return `${f.name ?? "A director"} left as director.`;
+    default: return `${f.form} filed.`;
+  }
+}
+
+
+const card = (body, id="") => `<section class="card" id="${id}">${body}</section>`;
+const P = {home:"M3 11l9-8 9 8v10h-6v-6H9v6H3z",chart:"M4 20V11M10 20V7M16 20v-6M22 20H2M4 6l6-3 6 5 5-5",file:"M6 2h9l5 5v15H6zM14 2v6h6M9 13h8M9 17h8",user:"M12 12a4 4 0 100-8 4 4 0 000 8zM4 21c1-8 15-8 16 0",alert:"M12 3L2 21h20zM12 10v5M12 18v.1",coins:"M4 6c0-4 16-4 16 0s-16 4-16 0v12c0 4 16 4 16 0V6M4 12c0 4 16 4 16 0",box:"M12 2l9 5v10l-9 5-9-5V7zM3 7l9 5 9-5M12 12v10"};
+const icon = n => `<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="${P[n]}"/></svg>`;
+function chart(years) {
+  const s0 = +years[0].fy.slice(0,4), n = +years.at(-1).fy.slice(0,4) - s0;
+  const vals = years.flatMap(y => [y.revenue, y.profit]);
+  const hi = Math.max(...vals, 0) * 1.1 || 1, lo = Math.min(...vals, 0), W = innerWidth < 760 ? 320 : 440, H = 220;
+  const X = y => 62 + (n ? (+y.fy.slice(0,4)-s0)/n : .5) * (W-82), Y = v => 12 + (hi-v)/(hi-lo) * (H-44);
+  const runs = [];
+  years.forEach((y,i) => { if (!i || +y.fy.slice(0,4) - +years[i-1].fy.slice(0,4) > 1) runs.push([]); runs.at(-1).push(y); });
+  const series = (k, c, fill) => runs.map(r => {
+    const pts = r.map(y => `${X(y)},${Y(y[k])}`).join(" ");
+    return (fill ? `<polygon points="${X(r[0])},${Y(0)} ${pts} ${X(r.at(-1))},${Y(0)}" fill="${c}" opacity=".1"/>` : "")
+      + `<polyline points="${pts}" fill="none" stroke="${c}" stroke-width="2.5"/>` + r.filter(y => years.length <= 20 || y.corrected || r.length === 1).map(y => `<circle cx="${X(y)}" cy="${Y(y[k])}" r="4.5" fill="${y.corrected ? "#e0a100" : c}"/>`).join("");
+  }).join("");
+  const grid = [0,1,2,3,4].map(i => { const v = hi*i/4; return `<line x1="58" x2="${W}" y1="${Y(v)}" y2="${Y(v)}" stroke="#e6eaf2"/><text x="0" y="${Y(v)+4}">${+v.toFixed(hi > 5 ? 1 : 2)} Cr</text>`; }).join("");
+  const every = Math.ceil(years.length/(W < 400 ? 5 : 7));
+  const step = n ? (W-82)/n : 36, hit = Math.min(36, step);
+  const marks = years.map((y,i) => {
+    const info = esc(`FY ${y.fy}: revenue ${money(y.revenue)}, ${result(y.profit).toLowerCase()}${y.corrected ? " (please verify)" : ""}`);
+    return (i % every ? "" : `<text x="${X(y)}" y="${H-6}" text-anchor="middle">${n > 15 ? y.fy.slice(0,4) : y.fy.slice(2)}</text>`)
+      + `<rect class="hit" x="${X(y)-hit/2}" y="0" width="${hit}" height="${H}" tabindex="0" data-tip="${info}"><title>${info}</title></rect>`;
+  }).join("");
+  return `<h2>Revenue and profit trend<span class="soft">Dark: revenue. Light: profit</span></h2><svg class="chart" viewBox="0 0 ${W} ${H}" aria-label="Revenue and profit by year">${grid}${series("revenue","#0f6b57",true)}${series("profit","#6cae4f")}${marks}</svg><div id="tip" class="soft" aria-live="polite">Tap or hover a year for figures. Gaps mean no data.</div>`;
+}
+function directors(events) {
+  const now = new Set();
+  for (const f of events) {
+    if (f.form === "Incorporation") [].concat(f.directors ?? []).forEach(d => now.add(d));
+    if (f.form === "Director joined" && f.name) now.add(f.name);
+    if (f.form === "Director left") now.delete(f.name);
+  }
+  return [...now];
+}
+
+// Long lists show a few items; the rest open on request
+const fold = (items, keep, last) => {
+  if (items.length <= keep) return items.join("");
+  const shown = last ? items.slice(-keep) : items.slice(0, keep), rest = last ? items.slice(0, -keep) : items.slice(keep);
+  const more = `<details><summary>Show ${rest.length} ${last ? "earlier" : "more"}</summary>${rest.join("")}</details>`;
+  return last ? more + shown.join("") : shown.join("") + more;
+};
+
+function story(years, events) {
+  const a = years[0], z = years.at(-1), inc = events.find(f => f.form === "Incorporation"), out = [];
+  const part = inc && fyOf(inc.filed) === a.fy && String(inc.filed).slice(5,7) !== "04";
+  if (years.length > 1) out.push(`Revenue went from ${money(a.revenue)} in ${a.fy}${part ? " (a part year, as the company was new)" : ""} to ${money(z.revenue)} in ${z.fy}.`);
+  const losses = years.filter(y => y.profit < 0).map(y => y.fy);
+  out.push(losses.length ? `It made a loss in ${losses.length > 4 ? losses.length + " years" : losses.join(" and ")}. The latest year shows a ${z.profit < 0 ? "loss" : "profit"} of ${money(Math.abs(z.profit))}.` : `Every year with accounts shows a profit.`);
+  const sum = (form, key) => events.filter(f => f.form === form).reduce((t, f) => t + (Number(f[key]) || 0), 0);
+  const raised = sum("Share allotment", "raised_inr"), loans = sum("Loan registered", "amount_inr");
+  if (raised) out.push(`It raised ${inr(raised)} by issuing shares.`);
+  if (loans) out.push(`Loans of ${inr(loans)} were registered.`);
+  const moves = events.filter(f => /^Director (joined|left)$/.test(f.form)).length;
+  if (moves) out.push(`${moves} director ${moves === 1 ? "change is" : "changes are"} on record.`);
+  return `<section class="card"><h2>The story in brief</h2><p>${esc(out.join(" "))}</p></section>`;
+}
+
+function render(data) {
+  const { error, years, events, issues } = cleanFilings(data);
+  if (error) throw new Error(error);
+  const inc = events.find(f => f.form === "Incorporation");
+  const hour = new Date().getHours();
+  let html = `<div id="overview" class="soft">Good ${hour < 12 ? "morning" : hour < 17 ? "afternoon" : "evening"},</div><h1>${esc(data.company ?? "Unnamed company")}</h1><div></div>
+  <section class="card hero"><div class="mono">${icon("box")}</div><div><strong>Company overview</strong>Incorporated: <b>${inc ? esc(inc.filed) : "not given"}</b> (filing date)<br><a href="#issues" class="${issues.length ? "tag" : "pill"}">${issues.length ? `${issues.length} data ${issues.length === 1 ? "point" : "points"} to check` : "Our checks found no problems"}</a><div class="soft">${esc(data.note ?? "")}</div></div>
+  <svg class="boxes" viewBox="0 0 200 110" aria-hidden="true"><g fill="#d3a467" stroke="#a97c42"><path d="M20 60h45v45H20zM70 25h50v80H70zM125 50h55v55h-55z"/></g><path d="M40 60v14M95 25v18M152 50v16" stroke="#f3ddb8" stroke-width="7"/></svg></section>`;
+  if (years.length) {
+    const a = years[0], z = years.at(-1), points = [];
+
+    for (const y of years) {
+      if (y.profit < 0) points.push(`${y.fy}: loss of ${money(-y.profit)}.${y === a ? "" : " The filings do not say why."}`);
+      if (y.previous) points.push(`${y.fy}: accounts were filed twice. The later figures are used.`);
+      if (y.corrected) points.push(`${y.fy}: the unit looks wrong. Please verify against the filing.`);
+    }
+    const kpi = (i, label, v) => `<section class="card kpi"><div class="dot">${icon(i)}</div>${label}<div class="big">${money(v).replace("crore","Cr")}</div><span class="soft">FY ${esc(z.fy)}</span></section>`;
+    html = html + story(years, events) + `<div class="kpis">${kpi("chart","Latest revenue",z.revenue)}${kpi("coins",z.profit < 0 ? "Latest loss" : "Latest profit",Math.abs(z.profit))}${card(chart(years),"money")}</div>`;
+    if (points.length) html += card(`<h2>Look at these first</h2><ul>${fold(points.map(p => `<li>${esc(p)}</li>`), 5)}</ul>`);
+
+    const max = Math.max(...years.map(y => Math.max(Math.abs(y.revenue), Math.abs(y.profit)))) || 1;
+    const width = v => `width:${Math.abs(v)/max*100}%`;
+    const rows = [], byFy = Object.fromEntries(years.map(y => [y.fy, y]));
+    for (let s = +a.fy.slice(0,4); s <= +z.fy.slice(0,4); s++) {
+      const fy = `${s}-${String(s+1).slice(2)}`, y = byFy[fy];
+      rows.push(`<div class="row"><b>${fy}</b><div>${y ? `
+        Revenue ${money(y.revenue)}<div class="bar" style="${width(y.revenue)}"></div>
+        ${result(y.profit)}<div class="bar ${y.profit < 0 ? "l" : "p"}" style="${width(y.profit)}"></div>
+        ${y.corrected ? `<span class="tag">Unit corrected, please verify. Filed as ${esc(y.original)}</span>` : ""}
+        ${y.previous ? `<span class="tag">Revised. Earlier filing said ${esc(y.previous.original)}</span>` : ""}`
+        : `<span class="soft">No accounts in this data</span>`}</div></div>`);
+    }
+    html += card(`<h2>Year by year figures</h2>${fold(rows, 10, true)}`);
+  } else html += `<h1>No readable accounts in these filings</h1>`;
+
+  const groups = {};
+  for (const f of events) {
+    const fy = f.form === "Annual return" && f.financial_year ? f.financial_year : fyOf(f.filed);
+    const flag = f.form === "Loan repaid" && issues.some(i => i.startsWith(`${f.id}: loan`));
+    (groups[fy] ??= []).push(`<li>${esc(describe(f))} <span class="soft">Filed ${esc(f.filed)}</span>${flag ? ' <span class="tag">Date looks wrong</span>' : ""}</li>`);
+  }
+  const timeline = Object.keys(groups).sort().map((fy, i) =>
+    `<details ${Object.keys(groups).length <= 10 || i >= Object.keys(groups).length - 3 ? "open" : ""}><summary><b>${esc(fy)}</b></summary><ul>${fold(groups[fy], 8)}</ul></details>`).join("") || "<p>No events found.</p>";
+  const recent = [...events, ...years.map(y => data.filings.find(f => f?.id === y.id)).map(f => f && { ...f, filed: fixDate(f.filed) })].filter(Boolean)
+    .sort((a, b) => String(b.filed).localeCompare(String(a.filed))).slice(0, 5);
+  html += `<div class="grid">${card(`<h2>Recent filings<a href="#timeline">View all</a></h2><div class="scroll"><table><tr><th>Form</th><th>Year</th><th>Filed on</th><th>Status</th></tr>${recent.map(f => `<tr><td>${esc(f.form)}</td><td>${esc(f.financial_year || "-")}</td><td>${esc(f.filed)}</td><td><span class="${(issues.some(i => i.startsWith(f.id + ":")) || years.some(y => y.id === f.id && y.corrected)) ? "tag" : "pill"}">${(issues.some(i => i.startsWith(f.id + ":")) || years.some(y => y.id === f.id && y.corrected)) ? "Check" : "Filed"}</span></td></tr>`).join("")}</table></div>`)}
+    ${card(`<h2>Directors<a href="#timeline">View all changes</a></h2>${fold(directors(events).map(d => `<div class="person"><div class="dot">${icon("user")}</div><div><b>${esc(d)}</b><br><span class="soft">Director</span></div></div>`), 4) || "Not given"}`,"directors")}</div>`;
+  html += card(`<h2>What happened, year by year</h2>${timeline}`, "timeline");
+  html += card(`<h2>Problems found in the data</h2>${issues.length ? `<ul>${fold(issues.map(i => `<li>${esc(i)}</li>`), 8)}</ul>` : "<p>None of our checks found a problem.</p>"}`, "issues");
+  $("story").innerHTML = html;
+  $("story").onmouseover = $("story").onclick = $("story").onfocusin = e => { const t = e.target.closest?.("[data-tip]"); if (t) $("tip").textContent = t.dataset.tip; };
+}
+
+function show(load) {
+  $("error").textContent = "";
+  try { render(load()); }
+  catch (e) {
+    $("story").innerHTML = "";
+    $("error").textContent = e instanceof SyntaxError ? "This is not valid JSON. Check the file and try again." : e.message;
+  }
+  scrollTo(0, 0);
+}
+$("show").onclick = () => show(() => { if (!$("text").value.trim()) throw new Error("Nothing to show. Paste JSON or choose a file."); return JSON.parse($("text").value); });
+$("reset").onclick = () => show(() => SAMPLE);
+$("file").onchange = async e => { const f = e.target.files[0]; if (!f) return; const t = await f.text(); $("text").value = t; show(() => JSON.parse(t)); e.target.value = ""; };
+show(() => SAMPLE);
+const links = [...document.querySelectorAll("nav a")];
+const mark = a => links.forEach(l => l.classList.toggle("on", l === a));
+links.forEach(l => { l.innerHTML = icon(l.dataset.i) + l.textContent; l.onclick = () => mark(l); });
+mark(links[0]);
+</script>
+</body>
+</html>
